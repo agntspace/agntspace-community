@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/agntspace/agntspace-community/main/schemas/vault-template-entry.schema.json",
+  "title": "AgntSpace Community Vault Template Entry",
+  "description": "One entry in vault-templates-index.json. Describes a curated starter vault — identity files, skills, agents, sample projects — packaged for a specific workflow (research, founder, writer, etc.).",
+  "type": "object",
+  "required": ["id", "name", "description", "author", "repo", "persona", "minAppVersion", "license"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 400,
+      "description": "Who is this template for, and what does it contain on first boot?"
+    },
+    "author": {
+      "type": "string"
+    },
+    "authorUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "repo": {
+      "type": "string",
+      "format": "uri",
+      "description": "GitHub repository. The repo root is copied over a fresh vault during initialisation."
+    },
+    "persona": {
+      "type": "string",
+      "enum": ["researcher", "founder", "writer", "product-manager", "student", "consultant", "engineer", "journalist", "other"]
+    },
+    "preview": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional screenshot or short demo video URL."
+    },
+    "minAppVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+(\\.\\d+)?$"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 10
+    },
+    "license": {
+      "type": "string"
+    },
+    "submitted": {
+      "type": "string",
+      "format": "date"
+    },
+    "deprecated": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

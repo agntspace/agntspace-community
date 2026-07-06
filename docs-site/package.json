@@ -1,0 +1,15 @@
+{
+  "name": "agntspace-docs",
+  "version": "0.1.0",
+  "description": "Documentation site for agntspace.com — plugin/skill/vault-template author guides and reference.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.0"
+  }
+}

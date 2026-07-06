@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question / show & tell
+    url: https://github.com/agntspace/agntspace-community/discussions
+    about: Usage questions, project show-and-tell, and community chat live in Discussions.
+  - name: Security advisory
+    url: https://github.com/agntspace/agntspace-community/security/advisories/new
+    about: Report a security issue privately instead of opening a public issue.
+  - name: Commercial support
+    url: https://agntspace.com
+    about: For commercial licensing, enterprise support, or consulting, contact us via the website.

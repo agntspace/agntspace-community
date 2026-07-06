@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/agntspace/agntspace-community/main/schemas/skill-entry.schema.json",
+  "title": "AgntSpace Community Skill Entry",
+  "description": "One entry in skills-index.json. Describes a reusable behaviour published as a SKILL.md + optional config/*.yaml files in a third-party repository.",
+  "type": "object",
+  "required": ["id", "name", "description", "author", "repo", "category", "minAppVersion", "license"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+      "description": "Slug. Stable across versions. Lowercase, hyphens, no spaces. Must match the skill's `name` frontmatter field."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Human-readable title, shown in the skills library UI."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 400,
+      "description": "One-paragraph summary. What does this skill teach the agent to do, and when does it activate?"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "authorUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Author's homepage, GitHub profile, or donation link."
+    },
+    "repo": {
+      "type": "string",
+      "format": "uri",
+      "description": "GitHub repository containing the SKILL.md. Must be publicly accessible."
+    },
+    "path": {
+      "type": "string",
+      "default": "SKILL.md",
+      "description": "Path to the skill directory within the repo. AgntSpace clones the whole directory (SKILL.md + config/*.yaml + any referenced files) into `system/skills/<category>/<id>/`."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["core", "creative", "work", "private"],
+      "description": "Where the skill installs in the user's vault. `core` is domain-neutral, `creative` is generative, `work` is productivity, `private` is user-specific (rarely used for published skills)."
+    },
+    "minAppVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+(\\.\\d+)?$",
+      "description": "Minimum AgntSpace version this skill is known to work with. Format: `MAJOR.MINOR` or `MAJOR.MINOR.PATCH`."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,31}$"
+      },
+      "maxItems": 10,
+      "description": "Free-form discovery tags."
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX licence identifier (e.g. `MIT`, `Apache-2.0`, `CC-BY-4.0`). Authors choose; AgntSpace does not prescribe."
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^(sha256:[a-f0-9]{64}|hmac:[a-z0-9-]+:[a-f0-9]{64}|ed25519:[a-z0-9-]+:[A-Za-z0-9+/=]+)$",
+      "description": "Optional content signature. AgntSpace's SkillLoader verifies this when loading. Supported schemes: sha256 (integrity), hmac (closed-group trust), ed25519 (open-marketplace trust)."
+    },
+    "submitted": {
+      "type": "string",
+      "format": "date",
+      "description": "Date this registry entry was first merged. Set by maintainers, not the author."
+    },
+    "deprecated": {
+      "type": "boolean",
+      "default": false,
+      "description": "If true, the skill is hidden from new installs but remains accessible to existing users."
+    },
+    "deprecatedReason": {
+      "type": "string",
+      "maxLength": 400
+    }
+  }
+}

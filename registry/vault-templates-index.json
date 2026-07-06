@@ -1,0 +1,6 @@
+{
+  "$schema": "../schemas/vault-template-entry.schema.json",
+  "version": 1,
+  "updated": "2026-04-23",
+  "templates": []
+}

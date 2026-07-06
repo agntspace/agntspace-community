@@ -1,0 +1,40 @@
+{
+  "$schema": "../schemas/skill-entry.schema.json",
+  "version": 1,
+  "updated": "2026-07-02",
+  "skills": [
+    {
+      "id": "meeting-notes",
+      "name": "Meeting Notes",
+      "description": "Extract decisions, action items, and open questions from meeting transcripts. Enforces anti-fabrication guarantees.",
+      "author": "AgntSpace",
+      "authorUrl": "https://agntspace.com",
+      "repo": "https://github.com/agntspace/seed-skill-meeting-notes",
+      "category": "work",
+      "minAppVersion": "1.29",
+      "tags": [
+        "meetings",
+        "work",
+        "summarisation"
+      ],
+      "license": "MIT",
+      "submitted": "2026-04-23"
+    },
+    {
+      "id": "reading-digest",
+      "name": "Reading Digest",
+      "description": "Condense long articles or papers into grounded digests — key claims, evidence, gaps, and the one-line takeaway.",
+      "author": "AgntSpace",
+      "authorUrl": "https://agntspace.com",
+      "repo": "https://github.com/agntspace/seed-skill-reading-digest",
+      "category": "creative",
+      "minAppVersion": "1.29",
+      "tags": [
+        "reading",
+        "summarisation"
+      ],
+      "license": "MIT",
+      "submitted": "2026-04-23"
+    }
+  ]
+}

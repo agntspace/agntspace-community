@@ -1,0 +1,26 @@
+# Tunable knobs for the meeting-notes skill.
+#
+# The skill body references these via SkillLoader.get_skill_config("meeting-notes").
+# Edit freely — no restart required; skills hot-reload on file mtime change.
+
+# Minimum transcript length (in words) before the skill attempts a summary.
+# Below this, the agent asks for more input instead of fabricating one.
+min_words_to_summarise: 100
+
+# Section headings — change these to adjust the output structure.
+# Order is deterministic: decisions first, then action items, then open questions.
+section_headings:
+  decisions: "Decisions"
+  action_items: "Action Items"
+  open_questions: "Open Questions"
+
+# What to output when a section has nothing:
+empty_markers:
+  decisions: "None — this was a discussion, not a decision meeting."
+  action_items: "None."
+  open_questions: "None."
+
+# Whether to offer to save the summary as a draft email (uses save_draft tool).
+# If true, the agent asks "Want me to save this as a draft?" after the summary.
+# If false, the agent just produces the summary.
+offer_save_draft: true

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/agntspace/agntspace-community/main/schemas/plugin-entry.schema.json",
+  "title": "AgntSpace Community Plugin Entry",
+  "description": "One entry in plugins-index.json. Describes a Python plugin (tools, hooks, routes) published in a third-party repository.",
+  "type": "object",
+  "required": ["id", "name", "description", "author", "repo", "minAppVersion", "license", "apiVersion"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+      "description": "Slug. Must match the plugin's `name` in plugin.yaml."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 400
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "authorUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "repo": {
+      "type": "string",
+      "format": "uri",
+      "description": "GitHub repository. Plugin is installed via `pip install git+<repo>@<version-tag>` or from a release asset."
+    },
+    "releaseAsset": {
+      "type": "string",
+      "description": "Optional. Name pattern for the release wheel (e.g. `agntspace_plugin_acme-*.whl`). If unset, installation uses `pip install git+<repo>@<version-tag>`."
+    },
+    "minAppVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+(\\.\\d+)?$"
+    },
+    "apiVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Major.minor of the plugin API this plugin targets. See `docs/api-stability-policy.md` for what the major version promises."
+    },
+    "provides": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tools": { "type": "array", "items": { "type": "string" } },
+        "hooks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["before_tool_call", "after_tool_call", "before_agent_reply", "message_received"]
+          }
+        },
+        "routes": { "type": "array", "items": { "type": "string" } },
+        "integrations": { "type": "array", "items": { "type": "string" } },
+        "skills": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "contractActions": {
+      "type": "array",
+      "description": "Contract actions this plugin's tools require. All will be surfaced in the user's CONTRACT.md during install, defaulting to `confirm`.",
+      "items": { "type": "string" }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 10
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX licence identifier."
+    },
+    "isDesktopOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set true if the plugin requires a local subprocess, file system access beyond the vault, or other non-headless features."
+    },
+    "submitted": {
+      "type": "string",
+      "format": "date"
+    },
+    "deprecated": {
+      "type": "boolean",
+      "default": false
+    },
+    "deprecatedReason": {
+      "type": "string",
+      "maxLength": 400
+    }
+  }
+}
